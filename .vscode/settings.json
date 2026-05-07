@@ -1,0 +1,9 @@
+{
+  "rust-analyzer.linkedProjects": [
+    "Cargo.toml"
+  ],
+  "rust-analyzer.check.command": "check",
+  "rust-analyzer.cargo.extraEnv": {
+    "PATH": "C:\\Users\\life\\.cargo\\bin;${env:PATH}"
+  }
+}

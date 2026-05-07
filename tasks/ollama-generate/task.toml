@@ -1,0 +1,4 @@
+name = "ollama.generate"
+route = "/api/v1/tasks/ollama/generate"
+required_backend = "ollama"
+default_model = "llama3.2"

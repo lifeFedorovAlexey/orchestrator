@@ -1,0 +1,11 @@
+[server]
+bind_addr = "127.0.0.1:8080"
+
+[runtime]
+default_backend_startup_timeout_sec = 60
+default_backend_idle_ttl_sec = 600
+backend_idle_check_interval_sec = 30
+backend_healthcheck_interval_ms = 500
+
+[security]
+api_key = ""

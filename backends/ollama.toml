@@ -1,0 +1,15 @@
+name = "ollama"
+runtime = "docker"
+
+[service]
+base_url = "http://127.0.0.1:11434"
+healthcheck_url = "http://127.0.0.1:11434/api/tags"
+
+[commands]
+start = ["docker", "start", "ollama"]
+stop = ["docker", "stop", "ollama"]
+
+[lifecycle]
+startup_timeout_sec = 60
+idle_ttl_sec = 600
+healthcheck_interval_ms = 500

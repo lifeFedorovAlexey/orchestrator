@@ -1,0 +1,7 @@
+/target
+/logs
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
