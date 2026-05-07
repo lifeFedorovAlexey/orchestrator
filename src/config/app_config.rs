@@ -39,6 +39,15 @@ pub struct RuntimeConfig {
     /// Polling interval for backend healthchecks.
     #[serde(default = "default_healthcheck_interval_ms")]
     pub backend_healthcheck_interval_ms: u64,
+    /// Default maximum number of concurrent requests per backend.
+    #[serde(default = "default_max_concurrent_requests")]
+    pub default_backend_max_concurrent_requests: usize,
+    /// Default bounded queue depth per backend before requests are rejected.
+    #[serde(default = "default_max_queue_depth")]
+    pub default_backend_max_queue_depth: usize,
+    /// Maximum time a queued request may wait for an execution slot.
+    #[serde(default = "default_acquire_timeout_ms")]
+    pub backend_request_acquire_timeout_ms: u64,
 }
 
 impl Default for RuntimeConfig {
@@ -48,6 +57,9 @@ impl Default for RuntimeConfig {
             default_backend_idle_ttl_sec: default_idle_ttl_sec(),
             backend_idle_check_interval_sec: default_idle_check_interval_sec(),
             backend_healthcheck_interval_ms: default_healthcheck_interval_ms(),
+            default_backend_max_concurrent_requests: default_max_concurrent_requests(),
+            default_backend_max_queue_depth: default_max_queue_depth(),
+            backend_request_acquire_timeout_ms: default_acquire_timeout_ms(),
         }
     }
 }
@@ -82,4 +94,16 @@ const fn default_idle_check_interval_sec() -> u64 {
 
 const fn default_healthcheck_interval_ms() -> u64 {
     500
+}
+
+const fn default_max_concurrent_requests() -> usize {
+    2
+}
+
+const fn default_max_queue_depth() -> usize {
+    8
+}
+
+const fn default_acquire_timeout_ms() -> u64 {
+    15_000
 }

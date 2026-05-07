@@ -7,4 +7,6 @@ pub struct BackendRuntimeState {
     pub running: bool,
     /// Last time the backend was used by a task.
     pub last_used_at: Duration,
+    /// Number of currently admitted requests, including queued and executing.
+    pub active_requests: usize,
 }

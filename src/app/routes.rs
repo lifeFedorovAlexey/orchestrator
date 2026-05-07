@@ -147,6 +147,9 @@ mod tests {
                 startup_timeout: Duration::from_secs(1),
                 idle_ttl: Duration::from_secs(10),
                 healthcheck_interval: Duration::ZERO,
+                max_concurrent_requests: 2,
+                max_queue_depth: 8,
+                request_acquire_timeout: Duration::from_secs(15),
             },
         )]);
         let tasks = HashMap::from([(

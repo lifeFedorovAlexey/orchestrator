@@ -6,6 +6,9 @@ default_backend_startup_timeout_sec = 60
 default_backend_idle_ttl_sec = 600
 backend_idle_check_interval_sec = 30
 backend_healthcheck_interval_ms = 500
+default_backend_max_concurrent_requests = 2
+default_backend_max_queue_depth = 8
+backend_request_acquire_timeout_ms = 15000
 
 [security]
 api_key = ""

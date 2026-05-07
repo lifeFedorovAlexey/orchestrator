@@ -33,6 +33,9 @@ pub enum AppError {
     /// An upstream HTTP client call failed.
     #[error("Upstream HTTP error: {0}")]
     HttpClient(#[from] reqwest::Error),
+    /// The backend is overloaded and cannot accept more requests.
+    #[error("Too many requests: {0}")]
+    TooManyRequests(String),
     /// The caller did not satisfy authentication requirements.
     #[error("Unauthorized")]
     Unauthorized,
@@ -41,6 +44,7 @@ pub enum AppError {
 impl AppError {
     fn status_code(&self) -> StatusCode {
         match self {
+            Self::TooManyRequests(_) => StatusCode::TOO_MANY_REQUESTS,
             Self::Unauthorized => StatusCode::UNAUTHORIZED,
             Self::NotFound(_) => StatusCode::NOT_FOUND,
             Self::Config(_) | Self::CommandFailed(_) | Self::StartupTimeout(_) => {

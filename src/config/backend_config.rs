@@ -47,6 +47,12 @@ pub struct BackendLifecycleOverrides {
     pub idle_ttl_sec: Option<u64>,
     /// Optional healthcheck polling interval in milliseconds.
     pub healthcheck_interval_ms: Option<u64>,
+    /// Optional max concurrent request count for this backend.
+    pub max_concurrent_requests: Option<usize>,
+    /// Optional bounded queue depth for this backend.
+    pub max_queue_depth: Option<usize>,
+    /// Optional wait timeout for queued requests in milliseconds.
+    pub request_acquire_timeout_ms: Option<u64>,
 }
 
 /// Fully resolved backend configuration used at runtime.
@@ -70,6 +76,12 @@ pub struct EffectiveBackendConfig {
     pub idle_ttl: Duration,
     /// Effective healthcheck polling interval after merge.
     pub healthcheck_interval: Duration,
+    /// Effective maximum number of concurrent requests allowed.
+    pub max_concurrent_requests: usize,
+    /// Effective bounded queue depth allowed before rejection.
+    pub max_queue_depth: usize,
+    /// Effective timeout for waiting on an execution slot.
+    pub request_acquire_timeout: Duration,
 }
 
 impl EffectiveBackendConfig {
@@ -99,6 +111,20 @@ impl EffectiveBackendConfig {
                     .lifecycle
                     .healthcheck_interval_ms
                     .unwrap_or(config.runtime.backend_healthcheck_interval_ms),
+            ),
+            max_concurrent_requests: descriptor
+                .lifecycle
+                .max_concurrent_requests
+                .unwrap_or(config.runtime.default_backend_max_concurrent_requests),
+            max_queue_depth: descriptor
+                .lifecycle
+                .max_queue_depth
+                .unwrap_or(config.runtime.default_backend_max_queue_depth),
+            request_acquire_timeout: Duration::from_millis(
+                descriptor
+                    .lifecycle
+                    .request_acquire_timeout_ms
+                    .unwrap_or(config.runtime.backend_request_acquire_timeout_ms),
             ),
         }
     }

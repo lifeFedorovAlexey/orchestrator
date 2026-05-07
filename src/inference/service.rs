@@ -59,9 +59,9 @@ impl InferenceService {
             "task execution started"
         );
 
-        let backend = self
+        let (backend, _lease) = self
             .backend_manager
-            .ensure_ready(&task.required_backend)
+            .acquire_request(&task.required_backend)
             .await?;
 
         let response = match self
@@ -91,10 +91,6 @@ impl InferenceService {
                 return Err(error);
             }
         };
-
-        self.backend_manager
-            .mark_used(&task.required_backend)
-            .await?;
 
         info!(
             event_type = "task_event",
@@ -191,6 +187,9 @@ mod tests {
                 startup_timeout: Duration::from_secs(1),
                 idle_ttl: Duration::from_secs(10),
                 healthcheck_interval: Duration::ZERO,
+                max_concurrent_requests: 2,
+                max_queue_depth: 8,
+                request_acquire_timeout: Duration::from_secs(15),
             },
         )]);
         let backend_manager = Arc::new(BackendManager::new(
@@ -245,6 +244,9 @@ mod tests {
                 startup_timeout: Duration::from_secs(1),
                 idle_ttl: Duration::from_secs(10),
                 healthcheck_interval: Duration::ZERO,
+                max_concurrent_requests: 2,
+                max_queue_depth: 8,
+                request_acquire_timeout: Duration::from_secs(15),
             },
         )]);
         let backend_manager = Arc::new(BackendManager::new(

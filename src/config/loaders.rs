@@ -80,6 +80,9 @@ mod tests {
                 default_backend_idle_ttl_sec: 600,
                 backend_idle_check_interval_sec: 30,
                 backend_healthcheck_interval_ms: 200,
+                default_backend_max_concurrent_requests: 2,
+                default_backend_max_queue_depth: 8,
+                backend_request_acquire_timeout_ms: 5000,
             },
             security: SecurityConfig::default(),
         };
@@ -99,6 +102,9 @@ mod tests {
                 startup_timeout_sec: None,
                 idle_ttl_sec: Some(120),
                 healthcheck_interval_ms: None,
+                max_concurrent_requests: Some(4),
+                max_queue_depth: None,
+                request_acquire_timeout_ms: None,
             },
         };
 
@@ -107,5 +113,8 @@ mod tests {
         assert_eq!(backend.startup_timeout, Duration::from_secs(45));
         assert_eq!(backend.idle_ttl, Duration::from_secs(120));
         assert_eq!(backend.healthcheck_interval, Duration::from_millis(200));
+        assert_eq!(backend.max_concurrent_requests, 4);
+        assert_eq!(backend.max_queue_depth, 8);
+        assert_eq!(backend.request_acquire_timeout, Duration::from_millis(5000));
     }
 }

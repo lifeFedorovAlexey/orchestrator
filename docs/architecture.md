@@ -257,6 +257,8 @@ This is one of the most important responsibilities of the orchestrator.
 - The task waits until the backend becomes healthy.
 - After the task completes, the orchestrator decides whether to keep the backend warm for a short TTL or stop it immediately.
 - When resources are tight, low-priority warm backends are stopped first.
+- A backend must not be stopped while it has active or queued in-flight requests.
+- Backend execution must be protected by bounded concurrency and bounded queue limits.
 
 ### Recommended policy model
 
@@ -310,6 +312,26 @@ Rule:
 
 - Idle shutdown is a backend lifecycle concern, not a task concern.
 - Tasks may select a backend, but they should not redefine core lifecycle semantics for that backend.
+
+### Capacity And Backpressure Policy
+
+Every backend must have explicit admission control.
+
+Recommended runtime controls:
+
+- `max_concurrent_requests`
+- `max_queue_depth`
+- `request_acquire_timeout_ms`
+
+Required behavior:
+
+- Requests may execute in parallel only up to `max_concurrent_requests`.
+- Additional requests may wait only within a bounded queue of size `max_queue_depth`.
+- If the queue is full, the orchestrator rejects the request immediately.
+- If a queued request waits longer than `request_acquire_timeout_ms`, the orchestrator rejects it.
+- Idle shutdown may happen only when `active_requests == 0`.
+
+This prevents one hot backend from degrading the whole node under burst traffic or accidental DDoS.
 
 ## Standard Task Contract
 

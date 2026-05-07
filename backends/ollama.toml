@@ -13,3 +13,6 @@ stop = ["docker", "stop", "ollama"]
 startup_timeout_sec = 60
 idle_ttl_sec = 600
 healthcheck_interval_ms = 500
+max_concurrent_requests = 2
+max_queue_depth = 8
+request_acquire_timeout_ms = 15000
